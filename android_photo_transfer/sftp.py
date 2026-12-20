@@ -6,6 +6,7 @@ import paramiko
 from pathlib import Path
 
 from .constants import MEDIA_EXT
+from .errors import describe_remote_error
 
 
 def connect(args):
@@ -19,19 +20,39 @@ def connect(args):
     return client, client.open_sftp()
 
 
-def walk(sftp, path):
+def walk(sftp, path, on_warning=None):
     try:
         entries = sftp.listdir_attr(path)
     except IOError as error:
-        import logging
+        message = describe_remote_error(error, path)
+        if on_warning:
+            on_warning(message)
+        else:
+            import logging
 
-        logging.getLogger("sync").warning("Impossibile leggere %s: %s", path, error)
+            logging.getLogger("sync").warning(message)
         return
     for entry in entries:
         if entry.filename.startswith("."):
             continue
         full_path = posixpath.join(path, entry.filename)
-        if stat.S_ISDIR(entry.st_mode):
-            yield from walk(sftp, full_path)
-        elif stat.S_ISREG(entry.st_mode) and Path(entry.filename).suffix.lower() in MEDIA_EXT:
+        mode = entry.st_mode or 0
+        if not stat.S_ISDIR(mode) and not stat.S_ISREG(mode):
+            try:
+                mode = sftp.stat(full_path).st_mode or mode
+            except IOError as error:
+                if Path(entry.filename).suffix.lower() not in MEDIA_EXT:
+                    message = describe_remote_error(error, full_path)
+                    if on_warning:
+                        on_warning(message)
+                    else:
+                        import logging
+
+                        logging.getLogger("sync").warning(message)
+        if stat.S_ISDIR(mode):
+            yield from walk(sftp, full_path, on_warning)
+        elif (
+            Path(entry.filename).suffix.lower() in MEDIA_EXT
+            and (stat.S_ISREG(mode) or not stat.S_IFMT(mode))
+        ):
             yield full_path, entry

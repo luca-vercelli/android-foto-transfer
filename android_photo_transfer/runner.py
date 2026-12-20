@@ -6,6 +6,7 @@ from pathlib import Path
 import paramiko
 
 from .database import open_db
+from .errors import describe_remote_error
 from .sftp import connect, walk
 from .transfer import process_file
 
@@ -25,7 +26,11 @@ def run(args, on_progress=None, on_message=None):
     db = None
     try:
         if args.ls:
-            entries = sorted(sftp.listdir_attr(args.ls), key=lambda item: item.filename)
+            try:
+                entries = sorted(sftp.listdir_attr(args.ls), key=lambda item: item.filename)
+            except OSError as error:
+                report(describe_remote_error(error, args.ls))
+                return 1
             for entry in entries:
                 kind = "DIR " if stat.S_ISDIR(entry.st_mode) else "FILE"
                 report(f"{kind} {entry.filename}")
@@ -39,16 +44,24 @@ def run(args, on_progress=None, on_message=None):
         db = open_db(dest)
 
         files = []
+        scan_errors = 0
+
+        def scan_warning(message):
+            nonlocal scan_errors
+            scan_errors += 1
+            report(message)
+
         for root in args.remote_dir:
             report(f"Scansione {root}")
-            files.extend(walk(sftp, root) or [])
+            files.extend(walk(sftp, root, scan_warning) or [])
 
         total = len(files)
         report(f"Trovati {total} file multimediali")
         if on_progress:
             on_progress(0, total, f"0 di {total} file")
 
-        ok = errors = 0
+        ok = 0
+        errors = scan_errors
         for index, (remote_path, attr) in enumerate(files, start=1):
             try:
                 status = process_file(sftp, db, remote_path, attr, args, dest, tmp_dir)
@@ -59,7 +72,10 @@ def run(args, on_progress=None, on_message=None):
                 return 2
             except Exception as error:
                 errors += 1
-                report(f"{remote_path}: {error}")
+                if isinstance(error, OSError):
+                    report(describe_remote_error(error, remote_path))
+                else:
+                    report(f"{remote_path}: {error}")
             finally:
                 if on_progress:
                     on_progress(index, total, f"{index} di {total} file")
