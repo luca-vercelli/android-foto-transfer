@@ -33,7 +33,7 @@ pip install -r requirements.txt
 ## Phone setup
 
 1. Install an SFTP server app on the phone (make sure it supports **SFTP**,
-   not only plain FTP).
+   not only plain FTP). We suggest **Primitive FTPd**.
 2. Grant it the **"All files access"** permission in Android settings, so it
    can see DCIM and WhatsApp folders.
 3. Disable battery optimization for the app, otherwise the server may be
