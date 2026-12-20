@@ -1,0 +1,6 @@
+paramiko>=3.4
+pillow>=10.0
+
+# Optional: enables EXIF dates for HEIC/HEIF photos (see README)
+# pillow-heif>=0.16
+
