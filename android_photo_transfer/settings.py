@@ -7,7 +7,7 @@ DEFAULTS = {
     "host": "",
     "port": "22",
     "user": "",
-    "dest": str(Path.home() / "FotoTelefono"),
+    "dest": str(Path.home() / "AndroidPhotos"),
     "remote_dirs": "",
     "mode": "sync",
     "ls_path": "/",

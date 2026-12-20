@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .dates import pick_date
 from .hashing import sha256_file, sha256_remote
+from .i18n import _
 
 
 def unique_target(folder: Path, name: str, sha: str):
@@ -28,26 +29,26 @@ def process_file(sftp, db, remote_path, attr, args, dest: Path, tmp_dir: Path):
         (remote_path, size, mtime),
     ).fetchone()
     if row and row[2]:
-        return "gia_cancellato"
+        return _("Already deleted")
 
     if row and Path(row[1]).exists():
         sha, final = row[0], Path(row[1])
-        status = "gia_scaricato"
+        status = _("Already downloaded")
     else:
         tmp = tmp_dir / (hashlib.md5(remote_path.encode()).hexdigest() + ".part")
         sftp.get(remote_path, str(tmp))
 
         if tmp.stat().st_size != size:
             tmp.unlink(missing_ok=True)
-            raise RuntimeError(f"dimensione locale diversa da quella remota ({name})")
+            raise RuntimeError(_("Local size differs from remote size ({name})").format(name=name))
         now = sftp.stat(remote_path)
         if now.st_size != size or int(now.st_mtime) != mtime:
             tmp.unlink(missing_ok=True)
-            raise RuntimeError(f"il file remoto e' cambiato durante il download ({name})")
+            raise RuntimeError(_("Remote file changed during download ({name})").format(name=name))
         sha = sha256_file(tmp)
         if args.paranoid and sha256_remote(sftp, remote_path) != sha:
             tmp.unlink(missing_ok=True)
-            raise RuntimeError(f"hash remoto diverso da quello locale ({name})")
+            raise RuntimeError(_("Remote hash differs from local hash ({name})").format(name=name))
 
         when, source = pick_date(tmp, name, mtime)
         folder = dest / f"{when:%Y}" / f"{when:%m}"
@@ -55,13 +56,13 @@ def process_file(sftp, db, remote_path, attr, args, dest: Path, tmp_dir: Path):
         final, duplicate = unique_target(folder, name, sha)
         if duplicate:
             tmp.unlink(missing_ok=True)
-            status = "duplicato"
+            status = _("Duplicate")
         else:
             shutil.move(str(tmp), str(final))
-            status = f"scaricato (data da {source})"
+            status = _("Downloaded (date from {source})").format(source=source)
 
         if not final.exists() or final.stat().st_size != size:
-            raise RuntimeError(f"copia finale non valida ({final})")
+            raise RuntimeError(_("Final copy is invalid ({path})").format(path=final))
         db.execute(
             "INSERT OR REPLACE INTO transferred VALUES (?,?,?,?,?,0)",
             (remote_path, size, mtime, sha, str(final)),
@@ -70,15 +71,15 @@ def process_file(sftp, db, remote_path, attr, args, dest: Path, tmp_dir: Path):
 
     if args.delete:
         if not final.exists() or sha256_file(final) != sha:
-            raise RuntimeError(f"copia locale non verificabile, NON cancello ({name})")
+            raise RuntimeError(_("Local copy could not be verified; not deleting ({name})").format(name=name))
         now = sftp.stat(remote_path)
         if now.st_size != size or int(now.st_mtime) != mtime:
-            raise RuntimeError(f"file remoto modificato, NON cancello ({name})")
+            raise RuntimeError(_("Remote file changed; not deleting ({name})").format(name=name))
         sftp.remove(remote_path)
         db.execute(
             "UPDATE transferred SET deleted=1 WHERE remote_path=? AND size=? AND mtime=?",
             (remote_path, size, mtime),
         )
         db.commit()
-        status += " + cancellato"
+        status += _(" + deleted")
     return status

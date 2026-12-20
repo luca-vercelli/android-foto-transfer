@@ -7,10 +7,13 @@ from pathlib import Path
 
 from .constants import MEDIA_EXT
 from .errors import describe_remote_error
+from .i18n import _
 
 
 def connect(args):
-    password = args.password or getpass.getpass(f"Password per {args.user}@{args.host}: ")
+    password = args.password or getpass.getpass(
+        _("Password for {user}@{host}: ").format(user=args.user, host=args.host)
+    )
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     client.connect(

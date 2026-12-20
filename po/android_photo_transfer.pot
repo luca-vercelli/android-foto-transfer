@@ -1,0 +1,339 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the android-photo-transfer package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: android-photo-transfer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 17:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: android_photo_transfer/cli.py:12
+msgid ""
+"Download and sort photos from a phone over SFTP, optionally deleting them "
+"afterward."
+msgstr ""
+
+#: android_photo_transfer/cli.py:17
+msgid "Prompt interactively if omitted"
+msgstr ""
+
+#: android_photo_transfer/cli.py:20
+msgid "Remote folder to scan (can be repeated)"
+msgstr ""
+
+#: android_photo_transfer/cli.py:21
+msgid "List a remote folder and exit"
+msgstr ""
+
+#: android_photo_transfer/cli.py:23
+msgid ""
+"Delete verified files from the phone (otherwise, files are never deleted)"
+msgstr ""
+
+#: android_photo_transfer/cli.py:25
+msgid "Re-read remote files and compare SHA-256 (doubles traffic)"
+msgstr ""
+
+#: android_photo_transfer/cli.py:34
+msgid "Specify at least one --remote-dir (use --ls / to explore)"
+msgstr ""
+
+#: android_photo_transfer/dates.py:42
+msgid "filename"
+msgstr ""
+
+#: android_photo_transfer/errors.py:12
+#, python-brace-format
+msgid ""
+"Remote path or file not found (errno {code}){location}. Check the path "
+"relative to the root exposed by the SFTP server."
+msgstr ""
+
+#: android_photo_transfer/errors.py:17
+#, python-brace-format
+msgid ""
+"Access denied (errno {code}){location}. Check the SFTP account permissions "
+"and the app's permissions on the phone."
+msgstr ""
+
+#: android_photo_transfer/errors.py:21
+#, python-brace-format
+msgid "Remote error (errno {code}){location}: {error}"
+msgstr ""
+
+#: android_photo_transfer/errors.py:25
+#, python-brace-format
+msgid "Error accessing remote path '{path}': {error}"
+msgstr ""
+
+#: android_photo_transfer/errors.py:26
+#, python-brace-format
+msgid "Remote error: {error}"
+msgstr ""
+
+#: android_photo_transfer/gui.py:27
+#, python-brace-format
+msgid "Error: {error}"
+msgstr ""
+
+#: android_photo_transfer/gui.py:45
+#, python-brace-format
+msgid "Could not open the interface: {error}"
+msgstr ""
+
+#: android_photo_transfer/gui.py:49
+msgid "Could not load main_window.ui"
+msgstr ""
+
+#: android_photo_transfer/gui.py:77
+msgid "Android Photo Transfer"
+msgstr ""
+
+#: android_photo_transfer/gui.py:79
+msgid "Host"
+msgstr ""
+
+#: android_photo_transfer/gui.py:80
+msgid "Port"
+msgstr ""
+
+#: android_photo_transfer/gui.py:81
+msgid "Username"
+msgstr ""
+
+#: android_photo_transfer/gui.py:82
+msgid "Password"
+msgstr ""
+
+#: android_photo_transfer/gui.py:83
+msgid "Destination"
+msgstr ""
+
+#: android_photo_transfer/gui.py:84
+msgid "Action"
+msgstr ""
+
+#: android_photo_transfer/gui.py:85
+msgid "Remote folders"
+msgstr ""
+
+#: android_photo_transfer/gui.py:86
+msgid "Remote path to list"
+msgstr ""
+
+#: android_photo_transfer/gui.py:87
+msgid "Delete after verification"
+msgstr ""
+
+#: android_photo_transfer/gui.py:88
+msgid "Verify remote SHA-256"
+msgstr ""
+
+#: android_photo_transfer/gui.py:89
+msgid "Verbose"
+msgstr ""
+
+#: android_photo_transfer/gui.py:90
+msgid "Run"
+msgstr ""
+
+#: android_photo_transfer/gui.py:91
+msgid "Ready"
+msgstr ""
+
+#: android_photo_transfer/gui.py:101
+msgid ""
+"One folder per line, for example /DCIM or /Android/media/com.whatsapp/"
+"WhatsApp/Media"
+msgstr ""
+
+#: android_photo_transfer/gui.py:104
+msgid "Transfer log"
+msgstr ""
+
+#: android_photo_transfer/gui.py:106
+msgid "Synchronize"
+msgstr ""
+
+#: android_photo_transfer/gui.py:107
+msgid "List remote folder"
+msgstr ""
+
+#: android_photo_transfer/gui.py:144
+msgid "Missing parameters"
+msgstr ""
+
+#: android_photo_transfer/gui.py:144
+msgid "Enter a host and username."
+msgstr ""
+
+#: android_photo_transfer/gui.py:149
+msgid "No folders specified"
+msgstr ""
+
+#: android_photo_transfer/gui.py:149
+msgid "Enter at least one remote folder."
+msgstr ""
+
+#: android_photo_transfer/gui.py:152
+msgid "No path specified"
+msgstr ""
+
+#: android_photo_transfer/gui.py:152
+msgid "Enter the remote path to list."
+msgstr ""
+
+#: android_photo_transfer/gui.py:155
+msgid "Missing password"
+msgstr ""
+
+#: android_photo_transfer/gui.py:155
+msgid "Enter the SFTP password."
+msgstr ""
+
+#: android_photo_transfer/gui.py:162
+msgid "Invalid port"
+msgstr ""
+
+#: android_photo_transfer/gui.py:162
+msgid "Port must be between 1 and 65535."
+msgstr ""
+
+#: android_photo_transfer/gui.py:179
+msgid "Starting..."
+msgstr ""
+
+#: android_photo_transfer/gui.py:201
+msgid "Completed"
+msgstr ""
+
+#: android_photo_transfer/gui.py:202
+msgid "Completed with errors"
+msgstr ""
+
+#: android_photo_transfer/gui.py:203
+msgid "Connection interrupted"
+msgstr ""
+
+#: android_photo_transfer/gui.py:204
+msgid "Finished"
+msgstr ""
+
+#: android_photo_transfer/runner.py:25
+msgid "Connecting to device..."
+msgstr ""
+
+#: android_photo_transfer/runner.py:39
+#, python-brace-format
+msgid "Listed {count} items"
+msgstr ""
+
+#: android_photo_transfer/runner.py:56
+#, python-brace-format
+msgid "Scanning {path}"
+msgstr ""
+
+#: android_photo_transfer/runner.py:60
+#, python-brace-format
+msgid "Found {count} media files"
+msgstr ""
+
+#: android_photo_transfer/runner.py:62
+#, python-brace-format
+msgid "0 of {total} files"
+msgstr ""
+
+#: android_photo_transfer/runner.py:70
+#, python-brace-format
+msgid "{name}: {status}"
+msgstr ""
+
+#: android_photo_transfer/runner.py:72
+#, python-brace-format
+msgid "Connection lost ({error}). Stopping; run again to resume."
+msgstr ""
+
+#: android_photo_transfer/runner.py:79
+#, python-brace-format
+msgid "{path}: {error}"
+msgstr ""
+
+#: android_photo_transfer/runner.py:82
+#, python-brace-format
+msgid "{current} of {total} files"
+msgstr ""
+
+#: android_photo_transfer/runner.py:84
+#, python-brace-format
+msgid "Finished: {processed} processed, {errors} errors."
+msgstr ""
+
+#: android_photo_transfer/runner.py:86
+msgid "Dry run: no files were deleted from the phone."
+msgstr ""
+
+#: android_photo_transfer/sftp.py:15
+#, python-brace-format
+msgid "Password for {user}@{host}: "
+msgstr ""
+
+#: android_photo_transfer/transfer.py:32
+msgid "Already deleted"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:36
+msgid "Already downloaded"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:43
+#, python-brace-format
+msgid "Local size differs from remote size ({name})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:47
+#, python-brace-format
+msgid "Remote file changed during download ({name})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:51
+#, python-brace-format
+msgid "Remote hash differs from local hash ({name})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:59
+msgid "Duplicate"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:62
+#, python-brace-format
+msgid "Downloaded (date from {source})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:65
+#, python-brace-format
+msgid "Final copy is invalid ({path})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:74
+#, python-brace-format
+msgid "Local copy could not be verified; not deleting ({name})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:77
+#, python-brace-format
+msgid "Remote file changed; not deleting ({name})"
+msgstr ""
+
+#: android_photo_transfer/transfer.py:84
+msgid " + deleted"
+msgstr ""

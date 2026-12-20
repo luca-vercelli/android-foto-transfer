@@ -7,6 +7,7 @@ import paramiko
 
 from .database import open_db
 from .errors import describe_remote_error
+from .i18n import _
 from .sftp import connect, walk
 from .transfer import process_file
 
@@ -21,7 +22,7 @@ def run(args, on_progress=None, on_message=None):
             log.info(message)
 
     if on_progress:
-        on_progress(0, 0, "Connessione al dispositivo...")
+        on_progress(0, 0, _("Connecting to device..."))
     client, sftp = connect(args)
     db = None
     try:
@@ -35,7 +36,7 @@ def run(args, on_progress=None, on_message=None):
                 kind = "DIR " if stat.S_ISDIR(entry.st_mode) else "FILE"
                 report(f"{kind} {entry.filename}")
             if on_progress:
-                on_progress(1, 1, f"Elencati {len(entries)} elementi")
+                on_progress(1, 1, _("Listed {count} items").format(count=len(entries)))
             return 0
 
         dest = args.dest.expanduser()
@@ -52,13 +53,13 @@ def run(args, on_progress=None, on_message=None):
             report(message)
 
         for root in args.remote_dir:
-            report(f"Scansione {root}")
+            report(_("Scanning {path}").format(path=root))
             files.extend(walk(sftp, root, scan_warning) or [])
 
         total = len(files)
-        report(f"Trovati {total} file multimediali")
+        report(_("Found {count} media files").format(count=total))
         if on_progress:
-            on_progress(0, total, f"0 di {total} file")
+            on_progress(0, total, _("0 of {total} files").format(total=total))
 
         ok = 0
         errors = scan_errors
@@ -66,23 +67,23 @@ def run(args, on_progress=None, on_message=None):
             try:
                 status = process_file(sftp, db, remote_path, attr, args, dest, tmp_dir)
                 ok += 1
-                report(f"{posixpath.basename(remote_path)}: {status}")
+                report(_("{name}: {status}").format(name=posixpath.basename(remote_path), status=status))
             except (paramiko.SSHException, EOFError, ConnectionError) as error:
-                report(f"Connessione persa ({error}). Interrompo: rilancia per riprendere.")
+                report(_("Connection lost ({error}). Stopping; run again to resume.").format(error=error))
                 return 2
             except Exception as error:
                 errors += 1
                 if isinstance(error, OSError):
                     report(describe_remote_error(error, remote_path))
                 else:
-                    report(f"{remote_path}: {error}")
+                    report(_("{path}: {error}").format(path=remote_path, error=error))
             finally:
                 if on_progress:
-                    on_progress(index, total, f"{index} di {total} file")
+                    on_progress(index, total, _("{current} of {total} files").format(current=index, total=total))
 
-        report(f"Fine: {ok} elaborati, {errors} errori.")
+        report(_("Finished: {processed} processed, {errors} errors.").format(processed=ok, errors=errors))
         if not args.delete:
-            report("Modalita' prova: nessun file e' stato cancellato dal telefono.")
+            report(_("Dry run: no files were deleted from the phone."))
         return 1 if errors else 0
     finally:
         if db is not None:

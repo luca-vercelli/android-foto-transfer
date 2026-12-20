@@ -1,5 +1,7 @@
 import errno
 
+from .i18n import _
+
 
 def describe_remote_error(error, path=None):
     code = getattr(error, "errno", None)
@@ -7,16 +9,18 @@ def describe_remote_error(error, path=None):
 
     if code == errno.ENOENT:
         return (
-            f"Percorso o file remoto non trovato (errno {code}){location}. "
-            "Controlla il percorso a partire dalla radice esposta dal server SFTP."
+            _("Remote path or file not found (errno {code}){location}. Check the path relative to the root exposed by the SFTP server.")
+            .format(code=code, location=location)
         )
     if code in (errno.EACCES, errno.EPERM):
         return (
-            f"Accesso negato (errno {code}){location}. "
-            "Verifica i permessi dell'account SFTP e le autorizzazioni dell'app sul telefono."
+            _("Access denied (errno {code}){location}. Check the SFTP account permissions and the app's permissions on the phone.")
+            .format(code=code, location=location)
         )
     if code is not None:
-        return f"Errore remoto (errno {code}){location}: {error}"
+        return _("Remote error (errno {code}){location}: {error}").format(
+            code=code, location=location, error=error
+        )
     if path:
-        return f"Errore durante l'accesso remoto a '{path}': {error}"
-    return f"Errore remoto: {error}"
+        return _("Error accessing remote path '{path}': {error}").format(path=path, error=error)
+    return _("Remote error: {error}").format(error=error)

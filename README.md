@@ -40,6 +40,23 @@ GUI preferences are saved in a SQLite database under the operating system's
 user configuration directory. The SFTP password is kept only for the current
 session and is never written to that database.
 
+## Translations
+
+English is the source language. The application uses gettext catalogs stored at
+`android_photo_transfer/locales/<locale>/LC_MESSAGES/android_photo_transfer.mo`.
+Create or update a locale catalog from the template, then compile it before
+packaging. The Italian catalog is available in `po/it.po`. To add another
+locale, for example French:
+
+```bash
+xgettext --language=Python --keyword=_ --from-code=UTF-8 \
+  --package-name=android-photo-transfer --output=po/android_photo_transfer.pot \
+  android_photo_transfer/*.py
+msginit --input=po/android_photo_transfer.pot --locale=fr --output=po/fr.po
+mkdir -p android_photo_transfer/locales/fr/LC_MESSAGES
+msgfmt --check --output-file=android_photo_transfer/locales/fr/LC_MESSAGES/android_photo_transfer.mo po/fr.po
+```
+
 ## Phone setup
 
 1. Install an SFTP server app on the phone (make sure it supports **SFTP**,
@@ -82,7 +99,7 @@ not end up in your shell history).
 |---|---|
 | `--host`, `--port`, `--user` | SFTP connection details (`--port` defaults to 22) |
 | `--password` | Password; prompted if omitted |
-| `--dest` | Destination folder (default: `~/FotoTelefono`) |
+| `--dest` | Destination folder (default: `~/AndroidPhotos`) |
 | `--remote-dir` | Remote folder to scan; can be repeated |
 | `--ls PATH` | List a remote folder and exit |
 | `--delete` | Delete verified files from the phone. Without it, nothing is ever deleted |

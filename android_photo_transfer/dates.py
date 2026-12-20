@@ -4,6 +4,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from .i18n import _
+
 EXIF_IFD = 0x8769
 TAG_DATETIME_ORIGINAL = 36867
 TAG_DATETIME = 306
@@ -37,7 +39,7 @@ def pick_date(local_file: Path, original_name: str, remote_mtime: int):
     """Use EXIF, then the filename, then the remote modification time."""
     for source, date in (
         ("exif", date_from_exif(local_file)),
-        ("nome", date_from_filename(original_name)),
+        (_("filename"), date_from_filename(original_name)),
     ):
         if date and 1990 <= date.year <= datetime.now().year + 1:
             return date, source

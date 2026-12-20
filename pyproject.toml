@@ -21,4 +21,4 @@ where = ["."]
 include = ["android_photo_transfer*"]
 
 [tool.setuptools.package-data]
-android_photo_transfer = ["ui/*.ui"]
+android_photo_transfer = ["ui/*.ui", "locales/*/LC_MESSAGES/*.mo"]

@@ -4,8 +4,9 @@ from pathlib import Path
 
 from PySide6.QtCore import QCoreApplication, QFile, QIODevice, QObject, QStandardPaths, QThread, Signal
 from PySide6.QtUiTools import QUiLoader
-from PySide6.QtWidgets import QApplication, QLineEdit, QMessageBox
+from PySide6.QtWidgets import QApplication, QComboBox, QLineEdit, QMessageBox
 
+from .i18n import _
 from .runner import run
 from .settings import Settings
 
@@ -23,7 +24,7 @@ class SyncWorker(QThread):
         try:
             result = run(self.args, self.progress.emit, self.message.emit)
         except Exception as error:
-            self.message.emit(f"Errore: {error}")
+            self.message.emit(_("Error: {error}").format(error=error))
             result = 2
         self.finished_with_code.emit(result)
 
@@ -41,11 +42,13 @@ class MainWindow(QObject):
 
         ui_file = QFile(str(Path(__file__).parent / "ui" / "main_window.ui"))
         if not ui_file.open(QIODevice.OpenModeFlag.ReadOnly):
-            raise RuntimeError(f"Impossibile aprire l'interfaccia: {ui_file.errorString()}")
+            raise RuntimeError(_("Could not open the interface: {error}").format(error=ui_file.errorString()))
         self.window = QUiLoader().load(ui_file)
         ui_file.close()
         if self.window is None:
-            raise RuntimeError("Impossibile caricare main_window.ui")
+            raise RuntimeError(_("Could not load main_window.ui"))
+
+        self._translate_ui()
 
         self.host = self.window.findChild(QLineEdit, "hostEdit")
         self.port = self.window.findChild(QLineEdit, "portEdit")
@@ -69,6 +72,39 @@ class MainWindow(QObject):
         self._bind_settings()
         self.run_button.clicked.connect(self.start)
         self.worker = None
+
+    def _translate_ui(self):
+        self.window.setWindowTitle(_("Android Photo Transfer"))
+        labels = {
+            "hostLabel": _("Host"),
+            "portLabel": _("Port"),
+            "userLabel": _("Username"),
+            "passwordLabel": _("Password"),
+            "destLabel": _("Destination"),
+            "modeLabel": _("Action"),
+            "remoteDirsLabel": _("Remote folders"),
+            "lsPathLabel": _("Remote path to list"),
+            "deleteCheck": _("Delete after verification"),
+            "paranoidCheck": _("Verify remote SHA-256"),
+            "verboseCheck": _("Verbose"),
+            "runButton": _("Run"),
+            "progressLabel": _("Ready"),
+        }
+        for name, text in labels.items():
+            widget = self.window.findChild(QObject, name)
+            if widget is not None:
+                widget.setProperty("text", text)
+
+        remote_dirs = self.window.findChild(QObject, "remoteDirsEdit")
+        remote_dirs.setProperty(
+            "placeholderText",
+            _("One folder per line, for example /DCIM or /Android/media/com.whatsapp/WhatsApp/Media"),
+        )
+        log_output = self.window.findChild(QObject, "logOutput")
+        log_output.setProperty("placeholderText", _("Transfer log"))
+        mode = self.window.findChild(QComboBox, "modeCombo")
+        mode.setItemText(0, _("Synchronize"))
+        mode.setItemText(1, _("List remote folder"))
 
     def _load_settings(self):
         values = self.settings.load()
@@ -105,25 +141,25 @@ class MainWindow(QObject):
     def start(self):
         host, user = self.host.text().strip(), self.user.text().strip()
         if not host or not user:
-            QMessageBox.warning(self.window, "Parametri mancanti", "Inserisci host e utente.")
+            QMessageBox.warning(self.window, _("Missing parameters"), _("Enter a host and username."))
             return
         mode = self.mode.currentData()
         remote_dirs = [line.strip() for line in self.remote_dirs.toPlainText().splitlines() if line.strip()]
         if mode == "sync" and not remote_dirs:
-            QMessageBox.warning(self.window, "Cartelle mancanti", "Inserisci almeno una cartella remota.")
+            QMessageBox.warning(self.window, _("No folders specified"), _("Enter at least one remote folder."))
             return
         if mode == "list" and not self.ls_path.text().strip():
-            QMessageBox.warning(self.window, "Percorso mancante", "Inserisci il percorso remoto da elencare.")
+            QMessageBox.warning(self.window, _("No path specified"), _("Enter the remote path to list."))
             return
         if not self.password.text():
-            QMessageBox.warning(self.window, "Password mancante", "Inserisci la password SFTP.")
+            QMessageBox.warning(self.window, _("Missing password"), _("Enter the SFTP password."))
             return
         try:
             port = int(self.port.text())
             if not 1 <= port <= 65535:
                 raise ValueError
         except ValueError:
-            QMessageBox.warning(self.window, "Porta non valida", "La porta deve essere tra 1 e 65535.")
+            QMessageBox.warning(self.window, _("Invalid port"), _("Port must be between 1 and 65535."))
             return
 
         args = Namespace(
@@ -140,7 +176,7 @@ class MainWindow(QObject):
         )
         self.log.clear()
         self.progress.setRange(0, 0)
-        self.progress_label.setText("Avvio...")
+        self.progress_label.setText(_("Starting..."))
         self.run_button.setEnabled(False)
         self.worker = SyncWorker(args)
         self.worker.progress.connect(self.update_progress)
@@ -161,7 +197,11 @@ class MainWindow(QObject):
         if self.progress.maximum() == 0:
             self.progress.setRange(0, 1)
             self.progress.setValue(1 if code == 0 else 0)
-        self.progress_label.setText({0: "Completato", 1: "Completato con errori", 2: "Connessione interrotta"}.get(code, "Terminato"))
+        self.progress_label.setText({
+            0: _("Completed"),
+            1: _("Completed with errors"),
+            2: _("Connection interrupted"),
+        }.get(code, _("Finished")))
         self.worker = None
 
     def close(self):
