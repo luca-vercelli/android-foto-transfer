@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="windowTitle"><string>Android Photo Transfer</string></property>
+  <property name="minimumSize"><size><width>640</width><height>680</height></size></property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>760</width><height>800</height></rect></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QFormLayout" name="connectionForm">
+      <property name="fieldGrowthPolicy"><enum>QFormLayout::AllNonFixedFieldsGrow</enum></property>
+      <item row="0" column="0"><widget class="QLabel" name="hostLabel"><property name="text"><string>Host</string></property></widget></item>
+      <item row="0" column="1"><widget class="QLineEdit" name="hostEdit"><property name="placeholderText"><string>192.168.1.50</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLabel" name="portLabel"><property name="text"><string>Porta</string></property></widget></item>
+    <item row="1" column="1"><widget class="QLineEdit" name="portEdit"><property name="text"><string>22</string></property></widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="userLabel"><property name="text"><string>Utente</string></property></widget></item>
+      <item row="2" column="1"><widget class="QLineEdit" name="userEdit"/></item>
+      <item row="3" column="0"><widget class="QLabel" name="passwordLabel"><property name="text"><string>Password</string></property></widget></item>
+      <item row="3" column="1"><widget class="QLineEdit" name="passwordEdit"><property name="echoMode"><enum>QLineEdit::Password</enum></property></widget></item>
+      <item row="4" column="0"><widget class="QLabel" name="destLabel"><property name="text"><string>Destinazione</string></property></widget></item>
+      <item row="4" column="1"><widget class="QLineEdit" name="destEdit"/></item>
+      <item row="5" column="0"><widget class="QLabel" name="modeLabel"><property name="text"><string>Operazione</string></property></widget></item>
+      <item row="5" column="1"><widget class="QComboBox" name="modeCombo"><item><property name="text"><string>Sincronizza</string></property><property name="userData"><string>sync</string></property></item><item><property name="text"><string>Elenca cartella remota</string></property><property name="userData"><string>list</string></property></item></widget></item>
+      <item row="6" column="0"><widget class="QLabel" name="remoteDirsLabel"><property name="text"><string>Cartelle remote</string></property></widget></item>
+      <item row="6" column="1"><widget class="QPlainTextEdit" name="remoteDirsEdit"><property name="placeholderText"><string>Una cartella per riga, ad esempio /DCIM</string></property><property name="maximumHeight"><number>90</number></property></widget></item>
+      <item row="7" column="0"><widget class="QLabel" name="lsPathLabel"><property name="text"><string>Percorso da elencare</string></property></widget></item>
+      <item row="7" column="1"><widget class="QLineEdit" name="lsPathEdit"><property name="text"><string>/</string></property></widget></item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="optionsLayout">
+      <item><widget class="QCheckBox" name="deleteCheck"><property name="text"><string>Elimina dopo verifica</string></property></widget></item>
+      <item><widget class="QCheckBox" name="paranoidCheck"><property name="text"><string>Verifica SHA-256 remoto</string></property></widget></item>
+      <item><widget class="QCheckBox" name="verboseCheck"><property name="text"><string>Verbose</string></property></widget></item>
+     </layout>
+    </item>
+    <item><widget class="QPushButton" name="runButton"><property name="text"><string>Run</string></property></widget></item>
+    <item>
+     <layout class="QHBoxLayout" name="progressLayout">
+      <item><widget class="QProgressBar" name="progressBar"><property name="value"><number>0</number></property><property name="textVisible"><bool>false</bool></property></widget></item>
+      <item><widget class="QLabel" name="progressLabel"><property name="text"><string>Pronto</string></property><property name="minimumWidth"><number>120</number></property></widget></item>
+     </layout>
+    </item>
+    <item><widget class="QPlainTextEdit" name="logOutput"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Log trasferimento</string></property></widget></item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"><property name="geometry"><rect><x>0</x><y>0</y><width>760</width><height>22</height></rect></property></widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

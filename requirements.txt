@@ -1,5 +1,6 @@
 paramiko>=3.4
 pillow>=10.0
+PySide6-Essentials>=6.8
 
 # Optional: enables EXIF dates for HEIC/HEIF photos (see README)
 # pillow-heif>=0.16

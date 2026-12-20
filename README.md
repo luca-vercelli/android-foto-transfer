@@ -30,6 +30,16 @@ python3 -m venv .venv
 python -m pip install -e .
 ```
 
+Start the graphical interface with:
+
+```bash
+android-photo-transfer-gui
+```
+
+GUI preferences are saved in a SQLite database under the operating system's
+user configuration directory. The SFTP password is kept only for the current
+session and is never written to that database.
+
 ## Phone setup
 
 1. Install an SFTP server app on the phone (make sure it supports **SFTP**,
