@@ -24,10 +24,10 @@ Works on Windows and Linux (and macOS). Requires Python 3.9+.
 ## Installation
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows:     .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install -e .
 ```
 
 ## Phone setup
@@ -45,13 +45,13 @@ pip install -r requirements.txt
 Explore the phone to find the right folders (paths depend on the app):
 
 ```bash
-python phone_photo_sync.py --host 192.168.1.50 --port 2222 --user phone --ls /
+android-photo-transfer --host 192.168.1.50 --port 2222 --user phone --ls /
 ```
 
 Dry run (download and sort, **nothing is deleted**):
 
 ```bash
-python phone_photo_sync.py --host 192.168.1.50 --port 2222 --user phone \
+android-photo-transfer --host 192.168.1.50 --port 2222 --user phone \
     --dest ~/Photos \
     --remote-dir /DCIM \
     --remote-dir "/Android/media/com.whatsapp/WhatsApp/Media"
@@ -60,7 +60,7 @@ python phone_photo_sync.py --host 192.168.1.50 --port 2222 --user phone \
 Download, verify and delete from the phone:
 
 ```bash
-python phone_photo_sync.py ... --delete
+android-photo-transfer ... --delete
 ```
 
 If `--password` is omitted, it is asked interactively (recommended, so it does
